@@ -1,6 +1,6 @@
 "use client";
 // OWNER: Saniha — Issue #18 (Login and register pages)
-// Sign-up form (fake, no backend).
+// Sign-up form. Creates the account in Firebase.
 
 import { useState } from "react";
 import Link from "next/link";
@@ -8,6 +8,8 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
+import GoogleButton from "@/components/GoogleButton";
+import { getAuthErrorMessage } from "@/lib/authErrors";
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -17,8 +19,9 @@ export default function RegisterPage() {
   const [college, setCollege] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     if (name === "" || email === "" || college === "" || password === "") {
       setError("Please fill in all the fields");
@@ -28,8 +31,17 @@ export default function RegisterPage() {
       setError("Password must be at least 6 characters");
       return;
     }
-    register(name, email, college);
-    router.push("/mentors");
+
+    setError("");
+    setSubmitting(true);
+    try {
+      await register(name, email, college, password);
+      setPassword(""); // Next.js remembers this page, so do not keep the password
+      router.push("/mentors");
+    } catch (error) {
+      setError(getAuthErrorMessage(error));
+    }
+    setSubmitting(false);
   }
 
   return (
@@ -45,7 +57,11 @@ export default function RegisterPage() {
 
         {error && <p className="text-sm text-[#DC2626]">{error}</p>}
 
-        <Button type="submit">Sign up</Button>
+        <div className="flex flex-col gap-3">
+          <Button type="submit" disabled={submitting}>{submitting ? "Creating account…" : "Sign up"}</Button>
+          <p className="text-center text-sm text-[#6B7280]">or</p>
+          <GoogleButton onError={setError} />
+        </div>
 
         <p className="text-sm text-[#6B7280]">
           Already have an account?{" "}
