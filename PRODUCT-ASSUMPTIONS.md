@@ -1,7 +1,7 @@
 # Micromentor – Product Assumptions
 
 **Team:** Sakshi Shetty & Saniha Shetty
-**Inspired by:** ADPList (Product Hunt) <!-- change this if your team picked a different startup/source -->
+**Inspired by:** ADPList (Product Hunt)
 
 ---
 
@@ -27,8 +27,10 @@ The main use case is helping students get their project checked or get an expert
 - Search and filter mentors by field, college subject and price
 - Booking slots in a grid, like a cinema ticket booking app
 - A confirmation popup before the booking is made
-- "My Bookings" page to see and cancel booked sessions
-- Login and register for students
+- "My Bookings" page to see, reschedule and cancel booked sessions
+- Login and register with email and password, or with Google
+- An AI chatbot that suggests mentors based on what the student wants to learn
+- Book suggestions on each mentor's profile, based on the subjects they teach
 
 ## 6. What assumptions are you making about the users?
 
@@ -36,20 +38,25 @@ The main use case is helping students get their project checked or get an expert
 - Students prefer talking to a real expert over asking AI, because a person can understand their exact problem and give trusted advice.
 - Students learn better from a real person than a bot, because the mentor can see their reactions and notice when they're still confused.
 - Students like connecting with professionals in their field, which also helps them build useful contacts.
+- Students don't always know which mentor to choose, so a quick chatbot that points them to the right person helps. The real learning still happens with the mentor.
 
 ## 7. What will be included in your MVP?
 
 - A list of resource people (mentors) shown as profile cards, like freelancers on Upwork and Fiverr
 - A filter to search mentors by the subject the student wants to learn, and by price
 - A slot booking page where students pick a time slot, like choosing seats in a cinema booking app
-- A confirmation popup and a "My Bookings" page to see or cancel sessions
-- Simple login and register pages
-- Dummy data for mentors instead of a real database
+- A confirmation popup and a "My Bookings" page to see, reschedule or cancel sessions
+- Login and register using Firebase, with email and password or a Google account
+- Bookings saved in Firebase, so they're still there after a refresh or on another device
+- A chatbot (using Google Gemini) where a student can type something like "I'm stuck on DSA" and get mentor suggestions. It only suggests mentors who are really on the site.
+- A few book suggestions on each mentor's page, taken from Open Library, so students can read up before or after their session
+- Mentor details stored in a file inside the project for now, not added by mentors themselves
 
 ## 8. What will NOT be included in the MVP?
 
-- Real online payment (the app only shows the price and total)
-- Video call, phone call or chat with the mentor
-- Mentors signing up and adding their own sessions (mentors come from dummy data)
-- Real login and saving data (any email works, and bookings are lost on refresh because there is no backend)
-- Ratings and reviews from students after a session
+- Real online payment (the app only shows the price)
+- Video call, phone call or chat with the mentor. The student books the slot, but the meeting happens outside the app.
+- Mentors signing up and adding their own profile or time slots. For now the mentor list is fixed and comes from our own data file.
+- Ratings and reviews from students after a session (the ratings shown now are sample values)
+- A chatbot for general questions. It's only meant for finding a mentor or getting simple study tips, and it doesn't replace the mentor.
+- Buying or reading books inside the app. The book suggestions just point to Open Library.
