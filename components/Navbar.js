@@ -1,37 +1,45 @@
 
 "use client";
-// OWNER: Saniha — Issue #5 (Navbar and footer)
-// Top menu on every page. Shows Login, or the user's name + Logout.
 
+import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const navLinks = [
+    { href: "/", label: "Home" },
+    { href: "/mentors", label: "Find Mentors" },
+    { href: "/dashboard", label: "My Bookings" },
+    { href: "/chat", label: "Chat" },
+  ];
 
   return (
-    <nav className="border-b border-[#E5E7EB] bg-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="text-xl font-bold text-[#2563EB]">
+    <nav className="relative border-b border-[#E5E7EB] bg-white">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <Link
+          href="/"
+          onClick={closeMenu}
+          className="text-xl font-bold text-[#2563EB]"
+        >
           Micro<span className="text-[#7C3AED]">mentor</span>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-4 text-sm sm:text-base">
-          <Link href="/" className="hover:text-[#2563EB]">
-            Home
-          </Link>
-
-          <Link href="/mentors" className="hover:text-[#2563EB]">
-            Find Mentors
-          </Link>
-
-          <Link href="/dashboard" className="hover:text-[#2563EB]">
-            My Bookings
-          </Link>
-
-          <Link href="/chat" className="hover:text-[#2563EB]">
-            Chat
-          </Link>
+        {/* Desktop navigation */}
+        <div className="hidden items-center gap-6 text-sm sm:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="hover:text-[#2563EB]"
+            >
+              {link.label}
+            </Link>
+          ))}
 
           {loading ? (
             <span className="text-[#6B7280]">…</span>
@@ -40,7 +48,6 @@ export default function Navbar() {
               <span className="text-[#6B7280]">
                 Hi, {user.name}
               </span>
-
               <button
                 onClick={logout}
                 className="font-medium text-[#DC2626] hover:underline"
@@ -57,7 +64,63 @@ export default function Navbar() {
             </Link>
           )}
         </div>
+
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          className="rounded-lg p-2 text-2xl text-[#2563EB] hover:bg-gray-100 sm:hidden"
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
       </div>
+
+      {/* Mobile navigation */}
+      {menuOpen && (
+        <div className="border-t border-[#E5E7EB] bg-white px-4 py-4 sm:hidden">
+          <div className="flex flex-col gap-4 text-sm">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                className="hover:text-[#2563EB]"
+              >
+                {link.label}
+              </Link>
+            ))}
+
+            {loading ? (
+              <span className="text-[#6B7280]">Loading...</span>
+            ) : user ? (
+              <>
+                <span className="text-[#6B7280]">
+                  Hi, {user.name}
+                </span>
+                <button
+                  onClick={() => {
+                    closeMenu();
+                    logout();
+                  }}
+                  className="text-left font-medium text-[#DC2626]"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <Link
+                href="/login"
+                onClick={closeMenu}
+                className="w-fit rounded-lg bg-[#2563EB] px-4 py-2 font-medium text-white"
+              >
+                Login
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
