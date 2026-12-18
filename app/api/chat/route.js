@@ -50,7 +50,8 @@ Rules:
 - When asked about a subject, recommend mentors whose subjects include it.
 - Be friendly, concise and helpful.
 - Explain why each recommended mentor is suitable.
-- Mention their rating and price when relevant.`,
+- Mention their rating and price when relevant.
+- Reply in plain text only. Do not use Markdown or asterisks.`,
       ],
       ...history.map((item) => [
         item.role === "assistant" ? "assistant" : "user",
