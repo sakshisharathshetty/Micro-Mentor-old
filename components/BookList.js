@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import LoadingSpinner from "@/components/LoadingSpinner";
 
 export default function BookList({ subjects = [] }) {
   const [books, setBooks] = useState([]);
@@ -79,9 +80,7 @@ export default function BookList({ subjects = [] }) {
         Recommended Books
       </h2>
 
-      {loading && (
-        <p className="text-gray-500">Loading books...</p>
-      )}
+      {loading && <LoadingSpinner text="Loading recommended books..." />}
 
       {error && (
         <p className="text-red-600">{error}</p>
