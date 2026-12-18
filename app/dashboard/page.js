@@ -8,6 +8,7 @@ import { useBookings } from "@/context/BookingContext";
 import { useAuth } from "@/context/AuthContext";
 import RequireLogin from "@/components/RequireLogin";
 import EmptyState from "@/components/EmptyState";
+import LoadingSpinner from "@/components/LoadingSpinner";
 import Button from "@/components/Button";
 import RescheduleModal from "@/components/RescheduleModal";
 
@@ -52,7 +53,7 @@ function Dashboard() {
         {cancelError && <p className="text-sm text-[#DC2626]">{cancelError}</p>}
 
         {loading ? (
-          <p className="p-8 text-center text-[#6B7280]">Loading your bookings…</p>
+          <LoadingSpinner text="Loading your bookings…" />
         ) : error ? (
           <p className="p-8 text-center text-[#DC2626]">{error}</p>
         ) : bookings.length === 0 ? (
