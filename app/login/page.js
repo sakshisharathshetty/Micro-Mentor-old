@@ -1,6 +1,6 @@
 "use client";
 // OWNER: Saniha — Issue #18 (Login and register pages)
-// Fake login: any email + password works (no backend).
+// Logs in with Firebase: email + password, or Google.
 
 import { useState } from "react";
 import Link from "next/link";
@@ -8,6 +8,8 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
+import GoogleButton from "@/components/GoogleButton";
+import { getAuthErrorMessage } from "@/lib/authErrors";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -15,18 +17,29 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault(); // stop the page from reloading
     if (!email.includes("@")) {
       setError("Please enter a valid email");
       return;
     }
-    if (login(email, password)) {
-      router.push("/mentors");
-    } else {
-      setError("Please fill in both fields");
+    if (password === "") {
+      setError("Please enter your password");
+      return;
     }
+
+    setError("");
+    setSubmitting(true);
+    try {
+      await login(email, password);
+      setPassword(""); // Next.js remembers this page, so do not keep the password
+      router.push("/mentors");
+    } catch (error) {
+      setError(getAuthErrorMessage(error));
+    }
+    setSubmitting(false);
   }
 
   return (
@@ -40,7 +53,11 @@ export default function LoginPage() {
 
         {error && <p className="text-sm text-[#DC2626]">{error}</p>}
 
-        <Button type="submit">Log in</Button>
+        <div className="flex flex-col gap-3">
+          <Button type="submit" disabled={submitting}>{submitting ? "Logging in…" : "Log in"}</Button>
+          <p className="text-center text-sm text-[#6B7280]">or</p>
+          <GoogleButton onError={setError} />
+        </div>
 
         <p className="text-sm text-[#6B7280]">
           New here?{" "}

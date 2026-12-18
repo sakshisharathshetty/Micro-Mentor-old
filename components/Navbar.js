@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, loading, logout } = useAuth();
 
   return (
     <nav className="border-b border-[#E5E7EB] bg-white">
@@ -20,7 +20,9 @@ export default function Navbar() {
           <Link href="/mentors" className="hover:text-[#2563EB]">Find Mentors</Link>
           <Link href="/dashboard" className="hover:text-[#2563EB]">My Bookings</Link>
 
-          {user ? (
+          {loading ? (
+            <span className="text-[#6B7280]">…</span>
+          ) : user ? (
             <>
               <span className="text-[#6B7280]">Hi, {user.name}</span>
               <button onClick={logout} className="font-medium text-[#DC2626] hover:underline">
