@@ -1,7 +1,7 @@
 "use client";
 // OWNER: Sakshi — Issue #22 (Booking confirmation)
 // The "Book a session" box on a mentor's profile:
-// pick a slot -> confirm in a popup -> booking saved in BookingContext.
+// pick a slot -> confirm in a popup -> booking saved in Firebase by BookingContext.
 
 import { useState } from "react";
 import Link from "next/link";
@@ -13,13 +13,15 @@ import Button from "./Button";
 import Modal from "./Modal";
 
 export default function BookingSection({ mentor }) {
-  const { bookings, addBooking } = useBookings();
-  const { user } = useAuth();
+  const { bookings, loading: bookingsLoading, addBooking } = useBookings();
+  const { user, loading: authLoading } = useAuth();
   const router = useRouter();
 
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [showPopup, setShowPopup] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
   // Slots I can't pick = taken by others (dummy data) + ones I already booked
   const myBookedSlots = bookings.filter((b) => b.mentorId === mentor.id).map((b) => b.slot);
@@ -30,14 +32,22 @@ export default function BookingSection({ mentor }) {
       router.push("/login"); // must log in before booking
       return;
     }
+    setError("");
     setShowPopup(true);
   }
 
-  function confirmBooking() {
-    addBooking(mentor.id, mentor.name, selectedSlot, mentor.price);
-    setShowPopup(false);
-    setSelectedSlot(null);
-    setSuccess(true);
+  async function confirmBooking() {
+    setSaving(true);
+    setError("");
+    try {
+      await addBooking(mentor.id, mentor.name, selectedSlot, mentor.price);
+      setShowPopup(false);
+      setSelectedSlot(null);
+      setSuccess(true);
+    } catch {
+      setError("Could not save your booking. Please try again.");
+    }
+    setSaving(false);
   }
 
   return (
@@ -65,7 +75,7 @@ export default function BookingSection({ mentor }) {
         <p className="text-sm text-[#6B7280]">
           {selectedSlot ? "Selected: " + selectedSlot : "No slot selected"}
         </p>
-        <Button disabled={!selectedSlot} onClick={handleBookClick}>
+        <Button disabled={!selectedSlot || authLoading || bookingsLoading} onClick={handleBookClick}>
           Book Now · ₹{mentor.price}
         </Button>
       </div>
@@ -74,9 +84,10 @@ export default function BookingSection({ mentor }) {
         <p><span className="text-[#6B7280]">Mentor:</span> {mentor.name}</p>
         <p><span className="text-[#6B7280]">Slot:</span> {selectedSlot}</p>
         <p><span className="text-[#6B7280]">Price:</span> ₹{mentor.price}</p>
+        {error && <p className="mt-3 text-sm text-[#DC2626]">{error}</p>}
         <div className="mt-6 flex justify-end gap-3">
           <Button variant="secondary" onClick={() => setShowPopup(false)}>Cancel</Button>
-          <Button onClick={confirmBooking}>Confirm</Button>
+          <Button disabled={saving} onClick={confirmBooking}>{saving ? "Saving…" : "Confirm"}</Button>
         </div>
       </Modal>
     </div>

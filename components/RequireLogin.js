@@ -8,15 +8,19 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
 export default function RequireLogin({ children }) {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!user) {
+    // Wait until Firebase has checked, or a refresh would send you to login
+    if (!loading && !user) {
       router.push("/login");
     }
-  }, [user, router]);
+  }, [user, loading, router]);
 
+  if (loading) {
+    return <p className="p-8 text-center text-[#6B7280]">Loading…</p>;
+  }
   if (!user) {
     return <p className="p-8 text-center text-[#6B7280]">Redirecting to login…</p>;
   }
