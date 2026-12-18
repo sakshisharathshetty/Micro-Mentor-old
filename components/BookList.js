@@ -4,6 +4,9 @@
 import { useEffect, useState } from "react";
 import LoadingSpinner from "@/components/LoadingSpinner";
 
+// Open Library reads "DSA" as something else, so search its full name instead
+const SEARCH_WORDS = { DSA: "data structures" };
+
 export default function BookList({ subjects = [] }) {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -26,7 +29,7 @@ export default function BookList({ subjects = [] }) {
         const results = await Promise.allSettled(
           subjects.map(async (subject) => {
             const url =
-              `https://openlibrary.org/search.json?subject=${encodeURIComponent(subject)}&limit=5`;
+              `https://openlibrary.org/search.json?subject=${encodeURIComponent(SEARCH_WORDS[subject] || subject)}&limit=5`;
 
             const response = await fetch(url);
 
@@ -43,7 +46,8 @@ export default function BookList({ subjects = [] }) {
           .filter((result) => result.status === "fulfilled")
           .flatMap((result) => result.value);
 
-        if (successfulResults.length === 0 && results.length > 0) {
+        // Show an error only if every search failed. No matches is not an error.
+        if (results.every((result) => result.status === "rejected")) {
           throw new Error("Unable to fetch books. Please try again.");
         }
 

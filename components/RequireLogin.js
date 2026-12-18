@@ -6,6 +6,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import LoadingSpinner from "@/components/LoadingSpinner";
 
 export default function RequireLogin({ children }) {
   const { user, loading } = useAuth();
@@ -19,10 +20,10 @@ export default function RequireLogin({ children }) {
   }, [user, loading, router]);
 
   if (loading) {
-    return <p className="p-8 text-center text-[#6B7280]">Loading…</p>;
+    return <LoadingSpinner />;
   }
   if (!user) {
-    return <p className="p-8 text-center text-[#6B7280]">Redirecting to login…</p>;
+    return <LoadingSpinner text="Redirecting to login…" />;
   }
   return children;
 }
