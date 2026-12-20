@@ -54,20 +54,24 @@ It's clean, easy to read on screens and free to use.
 
 These are the reusable components we build once and use on many pages.
 
-| Component    | What it does                                                   | Used on                     |
-|--------------|----------------------------------------------------------------|-----------------------------|
-| Navbar       | Logo, links (Home, Mentors, My Bookings), Login button         | All pages                   |
-| Footer       | Simple copyright and links                                     | All pages                   |
-| Button       | Has 3 types: Primary (blue), Secondary (outline), Danger (red) | Everywhere                  |
-| Input        | Text box with a label and an error message                     | Login, Register, Search     |
-| MentorCard   | Photo, name, field, rating, price, "View Profile" button       | Home, Browse Mentors        |
-| Badge        | Small coloured tag for subjects (e.g. "DSA", "Accounting")     | Mentor card, Profile        |
-| Dropdown     | Select box for filters (field, subject, price)                 | Browse Mentors              |
-| SlotGrid     | Grid of time slots: green = free, red = booked, blue = picked  | Booking page                |
-| Modal        | Pop-up box for "Confirm your booking"                          | Booking page                |
-| BookingCard  | Shows one booked session with mentor, date, time, Cancel       | My Bookings                 |
-| EmptyState   | Message shown when there's nothing to show ("No bookings yet") | My Bookings, Search results |
-| Loading      | Simple spinner while data loads                                | Browse Mentors, Profile     |
+| Component       | What it does                                                   | Used on                                      |
+|-----------------|----------------------------------------------------------------|----------------------------------------------|
+| Navbar          | Logo, page links, Login/Logout, menu button on phones          | All pages                                    |
+| Footer          | Simple footer                                                  | All pages                                    |
+| Button          | Has 3 types: Primary (blue), Secondary (outline), Danger (red) | Login, Register, Mentor profile, My Bookings |
+| GoogleButton    | "Continue with Google" button                                  | Login, Register                              |
+| Input           | Text box with a label and an error message                     | Login, Register                              |
+| MentorCard      | Name, field, workplace, subjects, rating and price             | Home, Browse Mentors                         |
+| Badge           | Small coloured tag for subjects (e.g. "DSA", "Accounting")     | Mentor card, Mentor profile                  |
+| MentorProfile   | Full details of one mentor                                     | Mentor profile                               |
+| BookingSection  | Slot picker and confirm popup together                         | Mentor profile                               |
+| SlotGrid        | Grid of time slots: green = free, grey = booked, blue = picked | Mentor profile, Reschedule popup             |
+| Modal           | Pop-up box                                                     | Confirm booking, Reschedule                  |
+| RescheduleModal | Popup to pick a new slot for a booking                         | My Bookings                                  |
+| BookList        | Book suggestions from Open Library                             | Mentor profile                               |
+| EmptyState      | Message shown when there's nothing to show ("No bookings yet") | My Bookings, Browse Mentors, Mentor profile  |
+| LoadingSpinner  | Simple spinner while data loads                                | My Bookings, Book suggestions                |
+| RequireLogin    | Sends you to the login page if you aren't logged in            | My Bookings                                  |
 
 ---
 
